@@ -1,0 +1,123 @@
+---
+sidebar_position: 3
+---
+# Aktivitas 1 - Conceptual Focus
+import React, { useState } from 'react';
+
+export const AuditPerbaikanTerkutuk = () => {
+  const [folder, setFolder] = useState(0); 
+  const [catatan, setCatatan] = useState('');
+  const [fixAttempt, setFixAttempt] = useState(false);
+  const [isFinal, setIsFinal] = useState(false);
+
+  // Audio Links
+  const playS = (u) => { new Audio(u).play().catch(()=>{}); };
+  const sClick = "https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"; 
+  const sError = "https://assets.mixkit.co/active_storage/sfx/1150/1150-preview.mp3"; 
+
+  const mejaStyle = {
+    padding: '30px',
+    border: '4px solid #8e44ad',
+    borderRadius: '20px',
+    backgroundColor: '#f4f4f9',
+    textAlign: 'center',
+    minHeight: '450px'
+  };
+
+  const folderStyle = {
+    display: 'inline-block',
+    width: '120px',
+    padding: '20px',
+    margin: '10px',
+    backgroundColor: '#f1c40f',
+    borderRadius: '10px',
+    cursor: 'pointer',
+    boxShadow: '0 4px #d4ac0d',
+    fontWeight: 'bold'
+  };
+
+  return (
+    <div style={mejaStyle}>
+      <h2 style={{color: '#8e44ad'}}>📂 Meja Audit: Warisan Pak Doni</h2>
+      <p>Klik setiap folder untuk menyelidiki, lalu coba perbaiki sistemnya!</p>
+
+      {folder === 0 && (
+        <div style={{marginTop: '20px'}}>
+          <div style={folderStyle} onClick={() => { setFolder(1); playS(sClick); }}>📄<br/>File Kode</div>
+          <div style={folderStyle} onClick={() => { setFolder(2); playS(sError); }}>⚠️<br/>Logika Error</div>
+          <div style={folderStyle} onClick={() => { setFolder(3); playS(sClick); }}>🛠️<br/>Misi Perbaikan</div>
+        </div>
+      )}
+
+      {/* FOLDER 1: KODE */}
+      {folder === 1 && (
+        <div className="fade-in">
+          <h4>📄 Dokumen: gate_system.py</h4>
+          <div style={{backgroundColor: '#1e1e1e', color: '#00ff00', padding: '15px', borderRadius: '8px', textAlign: 'left', fontFamily: 'monospace'}}>
+            def f(a, b):<br/>
+            &nbsp;&nbsp;x = 5000<br/>
+            &nbsp;&nbsp;if a == "1":<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;if b lebih_dari x: print("OK")
+          </div>
+          <p><b>Masalah:</b> Variabel <code>a, b, x</code> tidak ada penjelasannya sama sekali!</p>
+          <button onClick={() => setFolder(0)}>Kembali ke Meja</button>
+        </div>
+      )}
+
+      {/* FOLDER 2: LOGIKA */}
+      {folder === 2 && (
+        <div className="fade-in">
+          <h4>⚠️ Laporan Kesalahan Logika</h4>
+          <p>Penumpang dengan saldo pas 5000 ditolak karena kodenya kurang teliti.</p>
+          <button onClick={() => setFolder(0)}>Kembali ke Meja</button>
+        </div>
+      )}
+
+      {/* FOLDER 3: MISI PERBAIKAN (INTI MASALAH) */}
+      {folder === 3 && (
+        <div className="fade-in">
+          <h4>🛠️ Misi: Perbaiki Kode Pak Doni</h4>
+          <p>Kamu ingin mengganti <code>b lebih_dari x</code> menjadi <code>b lebih_dari_atau_sama_dengan x</code> agar saldo 5000 bisa masuk.</p>
+          <button 
+            style={{padding:'10px 20px', backgroundColor:'#e74c3c', color:'white', border:'none', borderRadius:'5px', cursor:'pointer'}}
+            onClick={() => { setFixAttempt(true); playS(sError); }}
+          >
+            Klik untuk Perbaiki Kode Sekarang
+          </button>
+          
+          {fixAttempt && (
+            <div style={{marginTop:'20px', padding:'15px', backgroundColor:'#2c3e50', color:'#ecf0f1', borderRadius:'10px', borderLeft:'5px solid #e74c3c', textAlign:'left'}}>
+              <strong>❌ GAGAL MEMPERBAIKI:</strong>
+              <p>Kamu ragu-ragu... Apakah variabel <code>b</code> benar-benar Saldo? Bagaimana jika <code>b</code> ternyata adalah Umur? Atau ID? Karena tidak ada <b>dokumentasi (#)</b> yang jelas, kamu takut jika diperbaiki justru akan merusak seluruh sistem kereta api.</p>
+              <p style={{fontStyle:'italic', color:'#bdc3c7'}}>Kamu terjebak dalam kode yang "jalan" tapi tidak bisa dipahami.</p>
+            </div>
+          )}
+          <br/>
+          <button onClick={() => setFolder(0)} style={{marginTop:'10px'}}>Kembali ke Meja</button>
+        </div>
+      )}
+
+      {/* KESIMPULAN */}
+      <hr style={{margin: '30px 0'}} />
+      <div style={{textAlign: 'left', padding: '20px', backgroundColor: '#fff', borderRadius: '10px', border: '1px solid #ddd'}}>
+        <h4>📝 Refleksi Sang Auditor</h4>
+        <p>Setelah gagal memperbaiki kode karena <b>tidak jelas</b>, jelaskan mengapa seorang programmer wajib menulis kode yang komunikatif (ada dokumentasi dan nama variabel yang logis)?</p>
+        <textarea 
+          style={{width: '100%', minHeight: '100px', padding: '10px'}}
+          placeholder="Tuliskan alasan kritis kelompokmu..."
+          value={catatan}
+          onChange={(e) => setCatatan(e.target.value)}
+        />
+        <button 
+          onClick={() => setIsFinal(true)}
+          style={{width: '100%', marginTop: '10px', backgroundColor: '#8e44ad', color: 'white', padding: '10px', border: 'none', borderRadius: '5px'}}
+        >
+          Kirim Laporan Akhir
+        </button>
+        {isFinal && <p style={{color: '#27ae60', marginTop: '10px', fontWeight: 'bold'}}>✅ Laporan terkirim! Sekarang kamu paham bahwa kode bukan cuma buat komputer, tapi buat manusia.</p>}
+      </div>
+    </div>
+  );
+};
+
+<AuditPerbaikanTerkutuk />

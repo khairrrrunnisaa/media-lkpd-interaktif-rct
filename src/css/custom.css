@@ -1,0 +1,59 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #051239; /*sudah diganti warna */
+  --ifm-color-primary-dark: #051033;
+  --ifm-color-primary-darker: #040f30;
+  --ifm-color-primary-darkest: #040d28;
+  --ifm-color-primary-light: #06143f;
+  --ifm-color-primary-lighter: #061542;
+  --ifm-color-primary-lightest: #07174a;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #b1c4ff; /*sudah diganti warna */
+  --ifm-color-primary-dark: #86a3ff;
+  --ifm-color-primary-darker: #8eaaff;
+  --ifm-color-primary-darkest: #9bb4ff;
+  --ifm-color-primary-light: 	#dce5ff;
+  --ifm-color-primary-lighter: #f2f5ff;
+  --ifm-color-primary-lightest: 	#ffffff;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* download pdf siswa */
+@media print {
+  /* Solusi jitu mengatasi teks terpotong di PDF */
+  textarea, input[type="text"] {
+    border: 1px solid #cbd5e0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+    height: auto !important;
+    resize: none !important;
+    
+    /* Tambahan baris krusial di bawah ini: */
+    line-height: 1.6 !important;       /* Memberikan ruang vertikal yang cukup untuk teks */
+    padding: 8px 10px !important;      /* Mengatur jarak dalam agar huruf tidak mepet ke atas */
+    display: block !important;         /* Memastikan elemen mengambil ruang yang pas */
+    box-sizing: border-box !important;
+  }
+
+  /* Khusus untuk input Nama & Kelas agar garis bawahnya tidak memotong teks */
+  input[type="text"] {
+    display: inline-block !important;
+    padding-bottom: 4px !important;
+  }
+
+  /* Sembunyikan elemen dekoratif web yang mengganggu kertas PDF */
+  .navbar, .footer, .theme-doc-sidebar, .theme-doc-breadcrumbs, .button-save {
+    display: none !important;
+  }
+}
