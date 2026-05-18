@@ -3,77 +3,15 @@ sidebar_position: 6
 ---
 # Aktivitas 3 - Research Based Materials
 
-import React, { useState } from 'react';
+---
+sidebar_position: 3
+title: Aktivitas 3 - Eksperimen & Pengujian Kelompok
+---
 
-export const MasterDashboardJanis = () => {
-  const [tab, setTab] = useState(1);
-  const [ans, setAns] = useState({});
-  const [stok, setStok] = useState(50);
-  const [err, setErr] = useState(false);
+import InteractiveLKPD3 from '@site/src/components/InteractiveLKPD3';
 
-  const play = (u) => { new Audio(u).play().catch(() => {}); };
-  const ok = "https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3";
-  const no = "https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3";
+# Aktivitas 3: Pembuktian Eksperimen
 
-  const box = { padding:'20px', border:'3px solid #2e8555', borderRadius:'15px', backgroundColor:'var(--ifm-background-color)' };
-  const navBtn = (id) => ({ flex:1, padding:'10px', cursor:'pointer', backgroundColor: tab === id ? '#2e8555' : '#eee', color: tab === id ? 'white' : '#333', border:'none' });
-  const txArea = { width:'100%', padding:'10px', marginTop:'10px', borderRadius:'5px', border:'1px solid #ccc' };
+Gunakan lembar kerja digital di bawah ini bersama tim kelompokmu untuk menguji seluruh hipotesis pemrograman yang telah dirancang sebelumnya.
 
-  return (
-    <div style={box}>
-      <h2 style={{textAlign:'center', color:'#2e8555'}}>🍪 Master Lab: Sistem Janis</h2>
-      
-      <div style={{display:'flex', gap:'5px', marginBottom:'20px', border:'1px solid #2e8555'}}>
-        <button style={navBtn(1)} onClick={()=>setTab(1)}>AP-02: Alur</button>
-        <button style={navBtn(2)} onClick={()=>setTab(2)}>AP-03: Data</button>
-        <button style={navBtn(3)} onClick={()=>setTab(3)}>AP-04: Lab</button>
-      </div>
-
-      {/* TAB 1: AP-02 (MEMBEDAKAN) */}
-      {tab === 1 && (
-        <div>
-          <h4>🔍 Membedakan Alur Rencana A, B, & C</h4>
-          <p>Identifikasi kalimat perbedaan pengambilan keputusan:</p>
-          <textarea style={txArea} placeholder="Contoh: Rencana B ada 'Jika...maka'..." />
-          <p style={{marginTop:'15px'}}>Mana yang dipilih Janis untuk stok? Jelaskan!</p>
-          <textarea style={txArea} />
-          <button onClick={()=>play(ok)} style={{marginTop:'10px'}}>Cek Analisis</button>
-        </div>
-      )}
-
-      {/* TAB 2: AP-03 (KLASIFIKASI) */}
-      {tab === 2 && (
-        <div>
-          <h4>🏷️ Klasifikasi Tipe Data</h4>
-          <p>Data: <code>"Rebecca", 4, 120000.0, True</code></p>
-          <table style={{width:'100%', marginTop:'10px'}}>
-            <tr style={{backgroundColor:'#eee'}}><th>Kategori</th><th>Data Mentah</th></tr>
-            <tr><td>String</td><td><input style={{width:'100%'}} /></td></tr>
-            <tr><td>Integer</td><td><input style={{width:'100%'}} /></td></tr>
-            <tr><td>Float</td><td><input style={{width:'100%'}} /></td></tr>
-            <tr><td>Boolean</td><td><input style={{width:'100%'}} /></td></tr>
-          </table>
-          <button onClick={()=>play(ok)} style={{marginTop:'10px'}}>Verifikasi Tabel</button>
-        </div>
-      )}
-
-      {/* TAB 3: AP-04 (EKSPERIMEN) */}
-      {tab === 3 && (
-        <div>
-          <h4>🧪 Lab Python: Variabel & Operator</h4>
-          <div style={{backgroundColor:'#2d3436', padding:'10px', color:'#00d8d6', borderRadius:'5px', fontFamily:'monospace'}}>
-            stok_awal = {stok}
-          </div>
-          <button onClick={()=>{setStok(46); play(ok);}}>Ubah: stok_awal = 46</button>
-          <p style={{marginTop:'15px'}}><b>Break the Code:</b></p>
-          <button onClick={()=>{setErr(true); play(no);}} style={{backgroundColor:'#e17055', color:'white'}}>Jalankan: "Rebecca" + 4</button>
-          {err && <div style={{color:'red', marginTop:'5px', fontSize:'12px'}}>TypeError: cannot combine str and int</div>}
-          <p style={{marginTop:'15px'}}>Siapkan bahan presentasi:</p>
-          <textarea style={txArea} placeholder="Berikan analogi variabel (toples)..." />
-        </div>
-      )}
-    </div>
-  );
-};
-
-<MasterDashboardJanis />
+<InteractiveLKPD3 />
